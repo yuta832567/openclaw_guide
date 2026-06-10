@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenClaw まるわかりガイド｜初心者でも根拠から理解できる解説サイト</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1A4F9C;
+    --blue-dark:#123a73;
+    --blue-soft:#eaf0fa;
+    --yellow:#D4940A;
+    --yellow-soft:#fdf4e1;
+    --coral:#ff5a50;        /* OpenClaw（ロブスター）モチーフのアクセント */
+    --coral-soft:#fff0ee;
+    --ink:#1d2330;
+    --ink-soft:#54607a;
+    --line:#e4e8f0;
+    --bg:#ffffff;
+    --bg-tint:#f7f9fc;
+    --ok:#1f9d6b;
+    --warn:#c9550f;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(26,79,156,.08);
+    --shadow-lg:0 18px 50px rgba(26,79,156,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Noto Sans JP",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.85;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(900px 380px at 88% -10%, rgba(255,90,80,.10), transparent 60%),
+      radial-gradient(700px 320px at 5% 0%, rgba(212,148,10,.10), transparent 55%),
+      linear-gradient(180deg,#fbfcff 0%,#ffffff 100%);
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  .hero-inner{padding:64px 0 52px;position:relative;z-index:2}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:700;letter-spacing:.08em;
+    color:var(--blue);background:var(--blue-soft);
+    padding:7px 14px;border-radius:999px;margin-bottom:20px;
+  }
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--coral);animation:pulse 2.2s infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+  h1.title{
+    font-family:"Fraunces",serif;
+    font-weight:900;
+    font-size:clamp(34px,6.2vw,62px);
+    line-height:1.08;
+    letter-spacing:-.01em;
+    margin-bottom:8px;
+  }
+  h1.title .lobster{display:inline-block;animation:wave 3.6s ease-in-out infinite;transform-origin:70% 70%}
+  @keyframes wave{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-12deg)}80%{transform:rotate(10deg)}90%{transform:rotate(-6deg)}}
+  .reading{font-family:"Noto Sans JP";font-size:16px;font-weight:700;color:var(--coral);letter-spacing:.18em;margin-bottom:18px}
+  .lead{font-size:clamp(16px,2.4vw,20px);color:var(--ink-soft);max-width:680px;font-weight:500}
+  .lead b{color:var(--ink);font-weight:700;border-bottom:3px solid var(--yellow);padding-bottom:1px}
+
+  .hero-stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .stat{
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:14px 18px;min-width:120px;box-shadow:var(--shadow);flex:1 1 130px;
+  }
+  .stat .num{font-family:"Fraunces",serif;font-weight:900;font-size:26px;color:var(--blue);line-height:1.1}
+  .stat .lbl{font-size:12.5px;color:var(--ink-soft);font-weight:600;margin-top:3px}
+
+  /* ===== TAB SWITCH HINT ===== */
+  .switch-hint{
+    position:relative;z-index:3;
+    max-width:1040px;margin:-2px auto 0;padding:0 22px;
+  }
+  .switch-hint .bubble{
+    display:flex;align-items:center;gap:10px;justify-content:center;
+    background:var(--yellow);color:#3a2700;font-weight:700;
+    border-radius:12px;padding:11px 16px;font-size:14.5px;
+    box-shadow:0 8px 20px rgba(212,148,10,.28);
+    animation:hintbob 1.6s ease-in-out infinite;
+  }
+  .switch-hint .bubble .x{margin-left:6px;cursor:pointer;background:rgba(0,0,0,.12);border:none;color:#3a2700;border-radius:50%;width:22px;height:22px;font-weight:700;line-height:1;font-size:13px}
+  .switch-hint.gone{display:none}
+  @keyframes hintbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  .finger{font-size:18px;animation:point 1.2s ease-in-out infinite}
+  @keyframes point{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+
+  /* ===== TABS ===== */
+  .tabbar-outer{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .tabbar-label{text-align:center;font-size:11.5px;font-weight:700;letter-spacing:.16em;color:var(--blue);padding-top:9px}
+  .tabbar-label .arrow{color:var(--yellow)}
+  .tabbar{
+    display:flex;gap:6px;overflow-x:auto;position:relative;
+    padding:8px 0 0;scrollbar-width:none;
+  }
+  .tabbar::-webkit-scrollbar{display:none}
+  .tab{
+    position:relative;flex:0 0 auto;
+    border:none;background:transparent;cursor:pointer;
+    font-family:"Noto Sans JP";font-weight:700;font-size:14.5px;color:var(--ink-soft);
+    padding:13px 16px 16px;border-radius:10px 10px 0 0;white-space:nowrap;
+    transition:color .2s,background .2s;display:flex;align-items:center;gap:7px;
+  }
+  .tab .tnum{font-family:"Fraunces",serif;font-weight:900;font-size:13px;color:var(--yellow);
+    border:1.5px solid var(--yellow);border-radius:50%;width:22px;height:22px;display:grid;place-items:center;transition:all .2s}
+  .tab:hover{color:var(--blue);background:var(--blue-soft)}
+  .tab.active{color:var(--blue)}
+  .tab.active .tnum{background:var(--blue);border-color:var(--blue);color:#fff}
+  .tab-ind{position:absolute;bottom:0;height:3px;background:var(--blue);border-radius:3px 3px 0 0;transition:transform .35s cubic-bezier(.5,.1,.2,1),width .35s cubic-bezier(.5,.1,.2,1)}
+
+  /* ===== PANELS ===== */
+  .panel{display:none;padding:46px 0 70px;animation:fade .5s ease both}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  .sec-eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.1em;color:var(--coral);margin-bottom:6px}
+  h2{font-family:"Fraunces",serif;font-weight:900;font-size:clamp(25px,4.2vw,36px);line-height:1.18;margin-bottom:10px;letter-spacing:-.01em}
+  h3{font-family:"Fraunces",serif;font-weight:600;font-size:clamp(19px,3vw,24px);margin:38px 0 14px;display:flex;align-items:center;gap:10px}
+  h3 .hbar{width:6px;height:24px;background:var(--yellow);border-radius:3px;display:inline-block}
+  p.body{color:var(--ink-soft);margin-bottom:14px;font-weight:500}
+  p.body b{color:var(--ink);font-weight:700}
+  .intro{font-size:17px;color:var(--ink-soft);max-width:760px;margin-bottom:8px;font-weight:500}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ===== TERM TOOLTIP ===== */
+  .term{
+    position:relative;color:var(--blue);font-weight:700;cursor:help;
+    border-bottom:2px dotted var(--blue);
+  }
+  .term::after{content:"?";font-size:9px;vertical-align:super;color:var(--yellow);font-weight:900;margin-left:1px}
+  .term .pop{
+    visibility:hidden;opacity:0;position:absolute;left:0;top:calc(100% + 9px);z-index:30;
+    width:min(290px,80vw);background:var(--ink);color:#fff;font-weight:500;font-size:13.5px;line-height:1.7;
+    padding:12px 14px;border-radius:12px;box-shadow:var(--shadow-lg);transition:opacity .2s,transform .2s;transform:translateY(-4px);
+    border-bottom:none;text-align:left;
+  }
+  .term .pop::before{content:"";position:absolute;top:-6px;left:18px;width:12px;height:12px;background:var(--ink);transform:rotate(45deg)}
+  .term .pop b{color:var(--yellow)}
+  .term.open .pop{visibility:visible;opacity:1;transform:none}
+
+  /* ===== CARDS ===== */
+  .grid{display:grid;gap:16px;margin-top:8px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:760px){.g2,.g3{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px;box-shadow:var(--shadow)}
+  .card .ic{font-size:24px;margin-bottom:8px;display:block}
+  .card h4{font-size:16px;font-weight:700;margin-bottom:5px}
+  .card p{font-size:14px;color:var(--ink-soft);font-weight:500}
+
+  /* concept transform diagram */
+  .concept{background:var(--bg-tint);border:1px solid var(--line);border-radius:var(--radius);padding:26px 20px;margin-top:10px}
+  .concept-row{display:flex;align-items:stretch;gap:14px;flex-wrap:wrap;justify-content:center}
+  .cbox{background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px;flex:1 1 180px;min-width:170px;text-align:center}
+  .cbox.brain{border-color:var(--blue)}
+  .cbox.agent{border-color:var(--coral);background:var(--coral-soft)}
+  .cbox .big{font-size:30px;margin-bottom:6px}
+  .cbox .ttl{font-weight:800;font-size:16px;margin-bottom:4px}
+  .cbox .ttl small{display:block;font-size:11px;color:var(--coral);font-weight:700;letter-spacing:.1em}
+  .cbox p{font-size:13px;color:var(--ink-soft);font-weight:500}
+  .plus{display:grid;place-items:center;font-size:24px;color:var(--yellow);font-weight:900}
+  .add-list{display:flex;flex-direction:column;gap:8px;flex:1 1 220px;min-width:200px;justify-content:center}
+  .add-item{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px}
+  .add-item .b{font-weight:800;color:var(--blue);white-space:nowrap}
+  .arrowto{display:grid;place-items:center;font-size:30px;color:var(--coral);font-weight:900}
+  @media(max-width:760px){.arrowto{transform:rotate(90deg)}}
+
+  /* ===== TABLES ===== */
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-top:8px}
+  table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+  th,td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:var(--blue);color:#fff;font-weight:700;font-size:13.5px;position:sticky;top:0}
+  tbody tr:nth-child(even){background:var(--bg-tint)}
+  tbody tr:hover{background:var(--blue-soft)}
+  td b{color:var(--ink)}
+  .pill{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px}
+  .pill.best{background:var(--coral-soft);color:var(--coral)}
+  .pill.good{background:#e7f6ee;color:var(--ok)}
+  .pill.mid{background:var(--yellow-soft);color:var(--warn)}
+
+  /* tool cards */
+  .tool{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+  .tool:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+  .tool .name{font-family:"Fraunces",serif;font-weight:900;font-size:21px;line-height:1.1}
+  .tool .yomi{font-size:12px;font-weight:700;color:var(--coral);letter-spacing:.12em;margin:2px 0 8px}
+  .tool .tag{font-size:12px;font-weight:700;color:var(--blue);background:var(--blue-soft);display:inline-block;padding:3px 10px;border-radius:999px;margin-bottom:10px;align-self:flex-start}
+  .tool ul{list-style:none;font-size:13.5px;color:var(--ink-soft);font-weight:500;margin-bottom:14px}
+  .tool ul li{padding:3px 0 3px 18px;position:relative}
+  .tool ul li::before{content:"›";position:absolute;left:2px;color:var(--yellow);font-weight:900}
+  .tool .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .price{font-size:13px;font-weight:700;color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;gap:6px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px;transition:background .2s,transform .2s}
+  .btn:hover{background:var(--blue-dark);transform:translateY(-1px)}
+  .btn .ext{font-size:11px}
+  .btn.coral{background:var(--coral)}
+  .btn.coral:hover{background:#e8463c}
+
+  /* steps */
+  .steps{counter-reset:s;display:flex;flex-direction:column;gap:0;margin-top:8px}
+  .step{display:flex;gap:18px;position:relative;padding-bottom:26px}
+  .step:not(:last-child)::before{content:"";position:absolute;left:21px;top:46px;bottom:0;width:2px;background:linear-gradient(var(--blue),var(--blue-soft))}
+  .step .n{counter-increment:s;flex:0 0 44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;font-family:"Fraunces",serif;font-weight:900;font-size:19px;display:grid;place-items:center;box-shadow:var(--shadow)}
+  .step .sc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 18px;flex:1;box-shadow:var(--shadow)}
+  .step .sc h4{font-size:16px;font-weight:700;margin-bottom:4px}
+  .step .sc p{font-size:14px;color:var(--ink-soft);font-weight:500}
+  code{background:#0f1830;color:#9fe0c0;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;padding:2px 7px;border-radius:6px;word-break:break-all}
+
+  /* flow */
+  .flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;background:var(--bg-tint);border:1px solid var(--line);border-radius:var(--radius);padding:22px 16px;margin-top:8px}
+  .fnode{background:#fff;border:2px solid var(--blue);border-radius:12px;padding:11px 15px;text-align:center;font-weight:700;font-size:13.5px;min-width:120px}
+  .fnode small{display:block;font-weight:500;color:var(--ink-soft);font-size:11.5px;margin-top:2px}
+  .fnode.you{border-color:var(--yellow);background:var(--yellow-soft)}
+  .farrow{color:var(--coral);font-size:22px;font-weight:900}
+  @media(max-width:680px){.flow{flex-direction:column}.farrow{transform:rotate(90deg)}}
+
+  /* callout */
+  .callout{border-radius:var(--radius);padding:18px 20px;margin:16px 0;display:flex;gap:14px;align-items:flex-start}
+  .callout .ci{font-size:22px;flex:0 0 auto}
+  .callout.note{background:var(--blue-soft);border:1px solid #cdddf6}
+  .callout.warn{background:var(--coral-soft);border:1px solid #ffd5d1}
+  .callout.tip{background:var(--yellow-soft);border:1px solid #f3e0b3}
+  .callout h4{font-size:15px;font-weight:800;margin-bottom:3px}
+  .callout p{font-size:14px;color:var(--ink-soft);font-weight:500}
+  .callout p b{color:var(--ink)}
+
+  /* reason list (checklist tab) */
+  .reasons{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+  .reason{background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:15px 18px;box-shadow:var(--shadow)}
+  .reason .rh{display:flex;align-items:center;gap:10px;margin-bottom:5px}
+  .reason .rn{font-family:"Fraunces",serif;font-weight:900;color:var(--yellow);font-size:15px}
+  .reason .rt{font-weight:800;font-size:15.5px}
+  .reason p{font-size:14px;color:var(--ink-soft);font-weight:500}
+  .reason.crit{border-left-color:var(--coral);background:var(--coral-soft)}
+
+  /* expandable */
+  details.exp{background:#fff;border:1px solid var(--line);border-radius:12px;margin-top:10px;overflow:hidden;box-shadow:var(--shadow)}
+  details.exp summary{cursor:pointer;padding:14px 18px;font-weight:700;font-size:14.5px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  details.exp summary::-webkit-details-marker{display:none}
+  details.exp summary .chev{transition:transform .25s;color:var(--blue);font-weight:900}
+  details.exp[open] summary .chev{transform:rotate(90deg)}
+  details.exp .body-x{padding:0 18px 16px;font-size:14px;color:var(--ink-soft);font-weight:500}
+  details.exp .body-x ul{margin:6px 0 0 18px}
+
+  /* source */
+  cite.src{font-style:normal;font-size:11px;font-weight:700;color:var(--blue);background:var(--blue-soft);padding:1px 7px;border-radius:6px;margin-left:4px;vertical-align:middle}
+
+  /* footer */
+  footer{background:var(--bg-tint);border-top:1px solid var(--line);padding:34px 0;margin-top:10px}
+  footer .wrap{font-size:13px;color:var(--ink-soft)}
+  footer h4{font-size:14px;color:var(--ink);margin-bottom:8px;font-weight:800}
+  footer a{color:var(--blue)}
+  footer .disc{margin-top:14px;font-size:12px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:10px}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap hero-inner">
+    <span class="eyebrow"><span class="dot"></span>初心者向け・根拠つき完全ガイド ｜ 2026年6月版</span>
+    <h1 class="title"><span class="lobster">🦞</span> OpenClaw とは？</h1>
+    <div class="reading">読み方：オープンクロー</div>
+    <p class="lead">あなたの<b>パソコンを代わりに操作してくれる</b>、自律型のAIアシスタント。<br>「何ができて」「他と何が違って」「どう始めて」「何に気をつけるか」を、一目で・根拠つきで理解できるようにまとめました。</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="num" data-count="2025">2025</div><div class="lbl">登場年（11月）</div></div>
+      <div class="stat"><div class="num"><span data-count="37">0</span>万★</div><div class="lbl">GitHubスター（急成長中）</div></div>
+      <div class="stat"><div class="num">無料</div><div class="lbl">本体（オープンソース）</div></div>
+      <div class="stat"><div class="num">3 OS</div><div class="lbl">Mac / Win / Linux</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- SWITCH HINT -->
+<div class="switch-hint" id="hint">
+  <div class="bubble">
+    <span class="finger">👇</span> 下の<span style="text-decoration:underline">タブ</span>を押すと、内容が「①〜⑤」で切り替わります
+    <button class="x" id="hintX" aria-label="閉じる">✕</button>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabbar-outer">
+  <div class="wrap">
+    <div class="tabbar-label"><span class="arrow">◀</span> タブを押して切り替え <span class="arrow">▶</span></div>
+    <div class="tabbar" id="tabbar" role="tablist">
+      <button class="tab active" data-tab="t1"><span class="tnum">1</span>OpenClawとは</button>
+      <button class="tab" data-tab="t2"><span class="tnum">2</span>他のAIツール比較</button>
+      <button class="tab" data-tab="t3"><span class="tnum">3</span>導入手順と流れ</button>
+      <button class="tab" data-tab="t4"><span class="tnum">4</span>ハードウェア選び</button>
+      <button class="tab" data-tab="t5"><span class="tnum">5</span>導入前チェックの意味</button>
+      <span class="tab-ind" id="ind"></span>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+<!-- ===================== TAB 1 ===================== -->
+<section class="panel active" id="t1" role="tabpanel">
+  <div class="sec-eyebrow">① まず、これだけ</div>
+  <h2>OpenClawは「答える」だけでなく「作業する」AI</h2>
+  <p class="intro">ChatGPTやClaudeのような従来のAIは、質問に文章で答えてくれる<b>対話型</b>。OpenClawは指示を受けると、ファイル操作・コマンド実行・ブラウザ操作・Web検索・定期実行まで、実際の作業を代行してくれる<span class="term">エージェント型<span class="pop"><b>AIエージェント</b>：人間が一つずつ指示しなくても、目標を与えるとAIが自分で手順を考えて作業を進めてくれる仕組み。</span></span>です。</p>
+
+  <h3 class="reveal"><span class="hbar"></span>核心：LLM と エージェント の違い</h3>
+  <p class="body reveal">ここを理解できるかが、OpenClawを安全に使えるかの分かれ目です。<span class="term">LLM<span class="pop"><b>LLM（エルエルエム＝大規模言語モデル）</b>：大量の文章を学習し、質問に文章で答えるAIの「頭脳」。ChatGPTやClaudeの中身がこれ。</span></span>という頭脳に「道具・目標・繰り返し」を足したものがエージェントです。</p>
+
+  <div class="concept reveal">
+    <div class="concept-row">
+      <div class="cbox brain">
+        <div class="big">🧠</div>
+        <div class="ttl">LLM<small>頭脳</small></div>
+        <p>聞かれたら答えるだけ。自分からは動かない。</p>
+      </div>
+      <div class="plus">＋</div>
+      <div class="add-list">
+        <div class="add-item"><span class="b">道具</span><span>ファイル操作・Web検索・アプリ連携など、実際に手を動かす手段</span></div>
+        <div class="add-item"><span class="b">目標と計画</span><span>「何のために・どの順番でやるか」を自分で組み立てる力</span></div>
+        <div class="add-item"><span class="b">ループ</span><span>実行→結果を見る→次を判断、を目標達成まで繰り返す</span></div>
+      </div>
+      <div class="arrowto">➜</div>
+      <div class="cbox agent">
+        <div class="big">🦞</div>
+        <div class="ttl">エージェント<small>シェフ</small></div>
+        <p>自分で判断し、実際に作業を進めるAI。</p>
+      </div>
+    </div>
+  </div>
+  <div class="callout warn reveal">
+    <span class="ci">⚠️</span>
+    <div><h4>なぜこの違いが大事？</h4><p>ChatGPTは間違えても画面に文章が出るだけ。OpenClawは間違えると<b>あなたのPCで実際に手が動いてしまう</b>。だからこそ「何ができるAIなのか」を最初に理解する必要があります。</p></div>
+  </div>
+
+  <h3 class="reveal"><span class="hbar"></span>数字で見るOpenClaw</h3>
+  <div class="tablewrap reveal">
+    <table>
+      <thead><tr><th>項目</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td><b>登場時期</b></td><td>2025年11月（旧称 Clawdbot → Moltbot から改名）<cite class="src">出典: sbbit / GitHub</cite></td></tr>
+        <tr><td><b>開発者</b></td><td>Peter Steinberger 氏（PSPDFKit創業者）。現在はOpenAIに在籍しつつ、OpenClawは「オープンかつ独立」として運営<cite class="src">出典: GitHub steipete</cite></td></tr>
+        <tr><td><b>GitHubスター</b></td><td>37万超（2026年6月時点・急成長中）※人気度の指標<cite class="src">出典: GitHub steipete</cite></td></tr>
+        <tr><td><b>ライセンス／費用</b></td><td>本体は完全無料のオープンソース（MIT）。費用はAIモデルのAPI利用料のみ<cite class="src">出典: openclaws.io</cite></td></tr>
+        <tr><td><b>対応OS</b></td><td>Mac・Windows・Linux すべて対応</td></tr>
+        <tr><td><b>連携チャットアプリ</b></td><td>WhatsApp・Telegram・Discord・Slack・Signal・iMessage など30以上</td></tr>
+        <tr><td><b>使えるAIモデル</b></td><td>Claude／GPT-4o／Gemini／Ollama（ローカルLLM）に切替可能</td></tr>
+        <tr><td><b>拡張スキル</b></td><td>ClawHubにコミュニティ公開のスキルが1.3万件超</td></tr>
+        <tr><td><b>運用コスト目安</b></td><td>軽い利用 月$10〜30／通常 月$30〜70／ヘビー 月$100〜150以上<cite class="src">出典: openclaws.io</cite></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="reveal"><span class="hbar"></span>OpenClawができること</h3>
+  <div class="grid g3 reveal">
+    <div class="card"><span class="ic">💻</span><h4>ローカルで動作</h4><p>自分のPC内で動き、<span class="term">データが外に出ない<span class="pop"><b>ローカルファースト</b>：自分のPC上で処理し、クラウドに情報を送らない設計。情報を外に出したくない企業向き。</span></span>のが基本。</p></div>
+    <div class="card"><span class="ic">💬</span><h4>好きなチャットで</h4><p>Telegram・Slack・LINE感覚で指示。専用アプリを覚えなくてよい。</p></div>
+    <div class="card"><span class="ic">🧠</span><h4>覚えてくれる</h4><p>好みや文脈を記憶し、使うほどあなた向けに賢くなる。</p></div>
+    <div class="card"><span class="ic">🌐</span><h4>ブラウザ操作</h4><p>Web巡回・フォーム入力・データ抽出を代行。</p></div>
+    <div class="card"><span class="ic">⌨️</span><h4>システムアクセス</h4><p>ファイル操作やコマンド実行。フルアクセスも制限付きも選べる。</p></div>
+    <div class="card"><span class="ic">🧩</span><h4>スキル拡張</h4><p>コミュニティのスキルを足して、できることを増やせる。</p></div>
+  </div>
+</section>
+
+<!-- ===================== TAB 2 ===================== -->
+<section class="panel" id="t2" role="tabpanel">
+  <div class="sec-eyebrow">② OpenClaw以外の選択肢</div>
+  <h2>似た役割のAIエージェント、6つを比較</h2>
+  <p class="intro">OpenClawは「AIエージェント」というジャンルの一つ。2026年は似た役割のツールが多数あります。<b>読み方</b>と<b>公式リンク</b>つきで整理しました。各ツールの「公式サイト」ボタンから直接確認できます。</p>
+
+  <div class="grid g2" style="margin-top:18px">
+    <div class="tool reveal">
+      <div class="name">OpenClaw 🦞</div><div class="yomi">オープンクロー</div>
+      <span class="tag">オープンソース・ローカル</span>
+      <ul><li>自分のPCで動く／チャットアプリから操作</li><li>本体無料、Apple連携も可能</li><li>設定にやや知識が必要</li></ul>
+      <div class="foot"><span class="price">本体無料＋API代 月$10〜</span><a class="btn coral" href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener">公式GitHub <span class="ext">↗</span></a></div>
+    </div>
+    <div class="tool reveal">
+      <div class="name">Manus AI</div><div class="yomi">マヌス エーアイ</div>
+      <span class="tag">クラウド型・設定不要</span>
+      <ul><li>ログインしてすぐ使える（最も手軽）</li><li>2026年1月にMetaが約20億ドルで買収</li><li>クレジット制で費用が読みにくい面も</li></ul>
+      <div class="foot"><span class="price">月$39〜$199</span><a class="btn" href="https://manus.im" target="_blank" rel="noopener">公式サイト <span class="ext">↗</span></a></div>
+    </div>
+    <div class="tool reveal">
+      <div class="name">Claude Code</div><div class="yomi">クロード コード</div>
+      <span class="tag">Anthropic公式・開発特化</span>
+      <ul><li>ターミナルで動くコーディングの相棒</li><li>コードベース全体を理解して作業</li><li>開発者向け</li></ul>
+      <div class="foot"><span class="price">Claude Maxプラン等</span><a class="btn" href="https://www.anthropic.com/claude-code" target="_blank" rel="noopener">公式サイト <span class="ext">↗</span></a></div>
+    </div>
+    <div class="tool reveal">
+      <div class="name">ChatGPT Agent</div><div class="yomi">チャットジーピーティー エージェント</div>
+      <span class="tag">OpenAI・PC/ブラウザ操作</span>
+      <ul><li>ChatGPT内でPC操作までこなす</li><li>導入のハードルが低い</li><li>有料プラン内で利用</li></ul>
+      <div class="foot"><span class="price">ChatGPT有料プラン内</span><a class="btn" href="https://chatgpt.com" target="_blank" rel="noopener">公式サイト <span class="ext">↗</span></a></div>
+    </div>
+    <div class="tool reveal">
+      <div class="name">Cursor</div><div class="yomi">カーソル</div>
+      <span class="tag">AIコードエディタ</span>
+      <ul><li>プログラミング作業に特化</li><li>VS Code互換で乗り換えやすい</li><li>開発者向け</li></ul>
+      <div class="foot"><span class="price">無料〜月$20程度</span><a class="btn" href="https://www.cursor.com" target="_blank" rel="noopener">公式サイト <span class="ext">↗</span></a></div>
+    </div>
+    <div class="tool reveal">
+      <div class="name">n8n</div><div class="yomi">エヌエイトエヌ</div>
+      <span class="tag">ワークフロー連携</span>
+      <ul><li>業務の流れを部品でつなぐ</li><li>画面操作中心で見通しがよい</li><li>幅広いサービスと連携</li></ul>
+      <div class="foot"><span class="price">無料〜</span><a class="btn" href="https://n8n.io" target="_blank" rel="noopener">公式サイト <span class="ext">↗</span></a></div>
+    </div>
+  </div>
+
+  <h3 class="reveal"><span class="hbar"></span>一覧で比較</h3>
+  <div class="tablewrap reveal">
+    <table>
+      <thead><tr><th>ツール</th><th>特徴</th><th>料金の目安</th><th>初心者向き</th></tr></thead>
+      <tbody>
+        <tr><td><b>OpenClaw</b><br><small>オープンクロー</small></td><td>オープンソース。自分のPCで動き、チャットから操作</td><td>本体無料＋API代 月$10〜</td><td><span class="pill mid">△ やや知識要</span></td></tr>
+        <tr><td><b>Manus AI</b><br><small>マヌス エーアイ</small></td><td>クラウド型。インストール・APIキー・コマンド不要<cite class="src">出典: getaiperks</cite></td><td>月$39〜$199</td><td><span class="pill best">◎ 最も手軽</span></td></tr>
+        <tr><td><b>Claude Code</b><br><small>クロード コード</small></td><td>Anthropic公式。ターミナルのコーディング特化エージェント</td><td>Claude Maxプラン等</td><td><span class="pill mid">△ 開発者向け</span></td></tr>
+        <tr><td><b>ChatGPT Agent</b><br><small>チャットジーピーティー…</small></td><td>OpenAI製。ブラウザ・PC操作をこなす</td><td>有料プラン内</td><td><span class="pill good">○</span></td></tr>
+        <tr><td><b>Cursor</b><br><small>カーソル</small></td><td>AI搭載のコードエディタ。開発作業に特化</td><td>無料〜月$20程度</td><td><span class="pill mid">△ 開発者向け</span></td></tr>
+        <tr><td><b>n8n</b><br><small>エヌエイトエヌ</small></td><td>業務の流れをつなぐワークフロー連携</td><td>無料〜</td><td><span class="pill good">○</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout note reveal">
+    <span class="ci">💡</span>
+    <div><h4>OpenClaw と Claude Code はよく混同されます</h4><p>ざっくり言うと、<b>Claude Code＝プログラミング作業の相棒</b>、<b>OpenClaw＝日常業務まで含めた何でも屋</b>。「どちらが優れているか」ではなく「自分の用途に合うのはどちらか」で選ぶのが正解です。<cite class="src">出典: AI革命メディア</cite></p></div>
+  </div>
+</section>
+
+<!-- ===================== TAB 3 ===================== -->
+<section class="panel" id="t3" role="tabpanel">
+  <div class="sec-eyebrow">③ 始め方</div>
+  <h2>導入の4ステップと、使うときの流れ</h2>
+  <p class="intro">OpenClawは文字で操作する<span class="term">CLI<span class="pop"><b>CLI（コマンドラインインターフェース）</b>：黒い画面に文字を打ち込んでPCに命令する方式。ボタン操作に慣れた人にはやや敷居が高め。</span></span>ツールです。導入は大きく4段階。落ち着いて進めれば初心者でも実行できます。</p>
+
+  <div class="steps reveal">
+    <div class="step"><div class="n">1</div><div class="sc"><h4>土台を入れる（Node.js）</h4><p><span class="term">Node.js<span class="pop"><b>Node.js（ノードジェイエス）</b>：JavaScriptというプログラムを動かすための土台ソフト。OpenClawはこの上で動く。バージョン22以上が必要。</span></span> をインストール。OpenClawが動くための土台です。</p></div></div>
+    <div class="step"><div class="n">2</div><div class="sc"><h4>OpenClaw本体を入れて初期設定</h4><p>コマンドを1行: <code>npm install -g openclaw@latest</code> → 続けて <code>openclaw onboard --install-daemon</code> で案内に沿って設定。</p></div></div>
+    <div class="step"><div class="n">3</div><div class="sc"><h4>AIモデルを登録</h4><p>Claude や GPT の<span class="term">APIキー<span class="pop"><b>APIキー</b>：AIを外部から呼び出すための「合鍵」。各AIサービスの管理画面で取得して登録する。絶対に他人に見せない。</span></span>を入力、またはローカルモデル（Ollama）を指定。これがAIの「頭脳」になります。</p></div></div>
+    <div class="step"><div class="n">4</div><div class="sc"><h4>チャットアプリと連携</h4><p>Telegram や Slack などをつないで準備完了。普段使うアプリから指示を送れます。</p></div></div>
+  </div>
+
+  <h3 class="reveal"><span class="hbar"></span>使い始めてからの流れ</h3>
+  <div class="flow reveal">
+    <div class="fnode you">あなた<small>チャットで指示</small></div>
+    <div class="farrow">➜</div>
+    <div class="fnode">OpenClaw<small>内容を理解・計画</small></div>
+    <div class="farrow">➜</div>
+    <div class="fnode">OpenClaw<small>実際に作業を実行</small></div>
+    <div class="farrow">➜</div>
+    <div class="fnode you">あなた<small>結果を確認</small></div>
+  </div>
+  <p class="body reveal" style="margin-top:14px">例：「先週のメールを整理して要点をまとめて」と送ると、メールを開く→分類する→要約する、という一連の流れをOpenClawが進めます。</p>
+
+  <div class="callout tip reveal">
+    <span class="ci">🔐</span>
+    <div><h4>権限は2モードから選べる</h4><p><b>フルアクセス（全部おまかせ）</b>と<b>サンドボックス（制限つき）</b>があります。最初は制限付きから始め、信頼できる作業だけ任せる範囲を広げるのが安全です。</p></div>
+  </div>
+
+  <details class="exp reveal">
+    <summary>はじめての人へ：つまずきやすいポイント <span class="chev">›</span></summary>
+    <div class="body-x">
+      <ul>
+        <li>OpenClawは常に動かしておく前提のため、PCを「つけっぱなし」にできる環境が向いています（→ タブ④参照）。</li>
+        <li>APIキーは設定ファイルに書くため、そのファイルを共有・公開しないよう注意。</li>
+        <li>定期実行を仕込むときは、必ず「止め方」もセットで控えておきましょう。</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<!-- ===================== TAB 4 ===================== -->
+<section class="panel" id="t4" role="tabpanel">
+  <div class="sec-eyebrow">④ ハードウェアの根拠</div>
+  <h2>なぜ「Mac mini」と相性が良いとされるのか</h2>
+  <p class="intro">結論：<b>Mac miniは「相性が良い」のであって「必須」ではありません。</b>人気の理由は次の3つに整理できます。</p>
+
+  <div class="grid g3 reveal">
+    <div class="card"><span class="ic">🔌</span><h4>1. つけっぱなしに強い</h4><p>OpenClawは常時起動が前提。Mac miniは無音・省電力で24時間運用に向く。消費電力わずか8〜15W、年間電気代は約$10〜$15。<cite class="src">出典: skywork</cite></p></div>
+    <div class="card"><span class="ic">🍎</span><h4>2. Apple連携が使える</h4><p>Notes・Reminders・Calendar・iMessageと深く連携。とくにiMessage連携はmacOS限定のOpenClaw独自機能。<cite class="src">出典: taskhub / skywork</cite></p></div>
+    <div class="card"><span class="ic">⚡</span><h4>3. ローカルAIの余力</h4><p>M4・16GBで7〜8B級モデルが25〜35トークン/秒。メモリを増やせば大型モデルも動く。<cite class="src">出典: taskhub</cite></p></div>
+  </div>
+
+  <h3 class="reveal"><span class="hbar"></span>Mac mini モデル別の目安</h3>
+  <div class="tablewrap reveal">
+    <table>
+      <thead><tr><th>モデル</th><th>メモリ</th><th>価格目安</th><th>OpenClaw適性</th><th>ローカルLLM適性</th></tr></thead>
+      <tbody>
+        <tr><td><b>Mac mini M4</b></td><td>16GB</td><td>約$600</td><td><span class="pill best">最適（ベストバリュー）</span></td><td>小規模モデルのみ</td></tr>
+        <tr><td><b>Mac mini M4</b></td><td>24GB</td><td>約$799</td><td><span class="pill good">非常に高い</span></td><td>良好（Ollama等に最適）</td></tr>
+        <tr><td><b>Mac mini M4 Pro</b></td><td>24GB+</td><td>$1,399〜</td><td>オーバースペック</td><td><span class="pill best">最適（大型70B級対応）</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="body reveal" style="margin-top:10px"><cite class="src">データ出典: skywork（2026-04-28）</cite></p>
+
+  <h3 class="reveal"><span class="hbar"></span>Mac miniじゃないとダメ？ → いいえ</h3>
+  <p class="body reveal">OpenClawはMac・Windows・Linuxすべてで動きます。むしろ<b>コストだけ見るとMac miniは割高</b>で、ある検証では本体の初期投資を回収するのに約9年かかり、コスト面ではVPSが有利とされています。Mac miniを選ぶ理由は「コスト」ではなく「ローカルファイルアクセスとmacOS限定機能」にある、というのが実態です。<cite class="src">出典: taskhub</cite></p>
+
+  <div class="tablewrap reveal">
+    <table>
+      <thead><tr><th>選択肢</th><th>向いているケース</th><th>注意点</th></tr></thead>
+      <tbody>
+        <tr><td><b>Mac mini</b></td><td>iMessage等のApple連携を使いたい／無音・省電力で自宅に置きたい</td><td>初期費用が割高</td></tr>
+        <tr><td><b>x86ミニPC</b><br><small>（GEEKOM等）</small></td><td>ローカルLLMをしっかり動かしたい／拡張性重視</td><td>自分で構成を組む知識が必要</td></tr>
+        <tr><td><b><span class="term">VPS<span class="pop"><b>VPS（ブイピーエス）</b>：ネット上でレンタルする仮想サーバー。常時稼働が前提のOpenClawと相性が良いが、手元PCのファイルは触れない。</span></span></b></td><td>API中心の運用でコストを抑えたい</td><td>自分のPC内のファイルは触れない</td></tr>
+        <tr><td><b>Raspberry Pi</b></td><td>とにかく安く小さく試したい</td><td>必ずファン付きケースでの冷却が必要<cite class="src">出典: vpn07</cite></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout note reveal">
+    <span class="ci">✅</span>
+    <div><h4>まとめ</h4><p>「<b>24時間・静か・省電力</b>で動かせる機械」であれば何でもOK。Mac miniはその条件を最もバランスよく満たし、かつ<b>Apple連携というおまけ</b>が付くから人気、というのが本当のところです。</p></div>
+  </div>
+</section>
+
+<!-- ===================== TAB 5 ===================== -->
+<section class="panel" id="t5" role="tabpanel">
+  <div class="sec-eyebrow">⑤ 導入前チェックリストの意味</div>
+  <h2>なぜ各項目を「説明できるレベル」で理解する必要があるのか</h2>
+  <p class="intro">一言でいえば、<b>OpenClawは「あなたの実際のファイル・アカウント・お金」に手を出せるツール</b>だから。クラウドのChatGPTなら最悪でも画面の中で完結しますが、OpenClawの操作ミスや暴走は<b>現実の損害</b>（情報漏洩・データ消失・想定外の課金）に直結します。各項目は、その事故を防ぐ「制御・安全・自力復旧」に対応しています。</p>
+
+  <div class="callout warn reveal">
+    <span class="ci">🛡️</span>
+    <div><h4>セキュリティ面でも注意が必要</h4><p>OpenClawは便利な反面、Microsoft・CrowdStrike・Kaspersky など複数のセキュリティ企業がリスクを指摘しています。「<b>見守りながら、専用マシンで安全に試す</b>」フェーズという見方が一般的です。<cite class="src">出典: Qiita ほか</cite></p></div>
+  </div>
+
+  <h3 class="reveal"><span class="hbar"></span>チェックリスト9セクション「なぜ必要か」</h3>
+  <div class="tablewrap reveal">
+    <table>
+      <thead><tr><th>セクション</th><th>なぜ理解が必要か（核心）</th></tr></thead>
+      <tbody>
+        <tr><td><b>1. 概念理解</b></td><td>エージェントが「自分で動く」と分かっていないと、できることを予測できず、安全な範囲を決められない</td></tr>
+        <tr><td><b>2. 導入フロー</b></td><td>全体像を知っていれば、不具合がどの段階で起きたか切り分けられる。特に<b>止め方</b>を知らないのは致命的</td></tr>
+        <tr><td><b>3. <span class="term">Gateway<span class="pop"><b>Gateway（ゲートウェイ）</b>：外部からのメッセージを一手に受け取り、エージェントに振り分ける「受付係」。常に起動している必要がある。</span></span></b></td><td>常時起動の"玄関口"。外部公開すると<b>誰でもあなたのエージェントに命令できてしまう</b></td></tr>
+        <tr><td><b>4. <span class="term">Webhook<span class="pop"><b>Webhook（ウェブフック）</b>：外部サービスがイベント発生時にこちらのURLへ通知を送ってくる仕組み。「終わったよ」と相手から連絡が来る方式。</span></span></b></td><td>外部サービスがエージェントを動かせる仕組み。理解がないと偽通知による攻撃を防げない</td></tr>
+        <tr><td><b>5. Obsidian</b></td><td>エージェントの作業ログ・記憶の置き場。<b>何をやったかの記録</b>を残し、後から検証できる</td></tr>
+        <tr><td><b>6. GitHub / Git</b></td><td>変更履歴＝「やり直しボタン」。危険コマンドを知らないと取り返しのつかない消失が起きる</td></tr>
+        <tr><td><b>7. ターミナル</b></td><td>OpenClawは文字入力で操作する。最低限のコマンドは「動かす・調べる・止める」の前提</td></tr>
+        <tr><td><b>8. <span class="term">MCP<span class="pop"><b>MCP（エムシーピー）</b>：AIに外部ツールをつなぐための共通規格。コンセントの形を揃えるイメージ。追加するとできることが増える。</span></span></b></td><td>エージェントの「できること」を安全に増やす拡張口。不具合時の切り分けにも必要</td></tr>
+        <tr><td><b>9. 運用ルール</b></td><td>1ステップずつ・ログを残す・止め方を記録、という規律が日々の事故を防ぐ</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="reveal"><span class="hbar"></span>特に重要な3つ</h3>
+  <div class="reasons reveal">
+    <div class="reason crit"><div class="rh"><span class="rn">最重要 1</span><span class="rt">「止め方」を知っていること</span></div><p>定期実行を仕込んだら、必ず<b>止め方もセットで記録</b>する。暴走を止められなければ誤った処理が延々と繰り返されます。「アクセルの前にブレーキの位置を確認する」のと同じです。</p></div>
+    <div class="reason crit"><div class="rh"><span class="rn">最重要 2</span><span class="rt">APIキーは絶対に外に出さない</span></div><p>APIキーはAIと通信する「合鍵」。盗まれると<b>他人があなたの契約・料金でAIを使い放題</b>になります。GitHubにうっかり上げる事故が現実に多いため、独立した理解項目になっています。</p></div>
+    <div class="reason crit"><div class="rh"><span class="rn">最重要 3</span><span class="rt">Gatewayを外部に公開しない</span></div><p>Gateway（受付係）をそのままインターネットに公開すると、認証なしでは<b>第三者があなたのエージェントを操れてしまう</b>。基本は自分のPC内だけで待ち受け、公開時はトークン（合言葉）で守ります。</p></div>
+  </div>
+
+  <h3 class="reveal"><span class="hbar"></span>チェックリストへの改善提案（任意）</h3>
+  <details class="exp reveal">
+    <summary>対外向けの完成度をさらに上げる3点 <span class="chev">›</span></summary>
+    <div class="body-x">
+      <ul>
+        <li>各セクションに<b>「これができないと起きる具体的な事故例」</b>を1行添える（理解の動機づけになる）</li>
+        <li>セクション2に<b>「ハードウェア選定（Mac mini／ミニPC／VPS）」</b>の判断項目を追加（タブ④の内容がそのまま使える）</li>
+        <li>末尾に<b>「インシデント発生時の連絡・エスカレーション手順」</b>を追加（企業導入では監査上ほぼ必須）</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <h4>出典・参照元（主なもの）</h4>
+    <p>
+      OpenClaw公式GitHub（github.com/openclaw/openclaw）／作者プロフィール（GitHub: steipete）／openclaws.io ／
+      AI革命株式会社メディア ／ ビジネス+IT（sbbit）／ Taskhub ／ skywork ／ getaiperks ／ Qiita ほか。
+      各ツールの料金・仕様は変動するため、導入前に必ず<b>各公式サイト</b>で最新情報をご確認ください。
+    </p>
+    <div class="disc">
+      ※ 本資料はAI Laboが初心者向けに編集した参考資料です。OpenClawおよび各社の公式発表ではありません。掲載の数値・価格は2026年6月10日時点の確認情報に基づきます。
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- Tabs ---- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var ind = document.getElementById('ind');
+  var bar = document.getElementById('tabbar');
+
+  function moveIndicator(tab){
+    if(!ind) return;
+    ind.style.width = tab.offsetWidth + 'px';
+    ind.style.transform = 'translateX(' + tab.offsetLeft + 'px)';
+  }
+  function activate(id){
+    tabs.forEach(function(t){
+      var on = t.getAttribute('data-tab') === id;
+      t.classList.toggle('active', on);
+      if(on) moveIndicator(t);
+    });
+    panels.forEach(function(p){ p.classList.toggle('active', p.id === id); });
+    // re-run reveal for the newly shown panel
+    runReveal();
+    window.scrollTo({top: 0, behavior: reduce ? 'auto' : 'smooth'});
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      activate(t.getAttribute('data-tab'));
+      dismissHint();
+    });
+  });
+  // initial indicator
+  window.addEventListener('load', function(){
+    var act = document.querySelector('.tab.active');
+    if(act) moveIndicator(act);
+  });
+  window.addEventListener('resize', function(){
+    var act = document.querySelector('.tab.active');
+    if(act) moveIndicator(act);
+  });
+
+  /* ---- Switch hint (auto hide) ---- */
+  var hint = document.getElementById('hint');
+  var hintX = document.getElementById('hintX');
+  function dismissHint(){ if(hint) hint.classList.add('gone'); }
+  if(hintX) hintX.addEventListener('click', function(e){ e.stopPropagation(); dismissHint(); });
+  setTimeout(dismissHint, 9000);
+
+  /* ---- Term tooltips (tap to toggle) ---- */
+  var terms = Array.prototype.slice.call(document.querySelectorAll('.term'));
+  terms.forEach(function(term){
+    term.addEventListener('click', function(e){
+      e.stopPropagation();
+      var wasOpen = term.classList.contains('open');
+      terms.forEach(function(t){ t.classList.remove('open'); });
+      if(!wasOpen) term.classList.add('open');
+    });
+  });
+  document.addEventListener('click', function(){
+    terms.forEach(function(t){ t.classList.remove('open'); });
+  });
+
+  /* ---- Reveal on scroll ---- */
+  var io = null;
+  if('IntersectionObserver' in window && !reduce){
+    io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold:0.12});
+  }
+  function runReveal(){
+    var els = Array.prototype.slice.call(document.querySelectorAll('.panel.active .reveal:not(.in)'));
+    if(reduce || !io){ els.forEach(function(el){ el.classList.add('in'); }); return; }
+    els.forEach(function(el){ io.observe(el); });
+  }
+
+  /* ---- Count up ---- */
+  function countUp(el){
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    if(reduce){ el.textContent = target; return; }
+    var dur = 1100, start = null;
+    function step(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts - start)/dur, 1);
+      el.textContent = Math.floor(p*target);
+      if(p<1) requestAnimationFrame(step); else el.textContent = target;
+    }
+    requestAnimationFrame(step);
+  }
+  window.addEventListener('load', function(){
+    document.querySelectorAll('[data-count]').forEach(countUp);
+    runReveal();
+  });
+})();
+</script>
+</body>
+</html>
