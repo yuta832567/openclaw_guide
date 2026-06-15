@@ -87,10 +87,10 @@
   /* TERM TOOLTIP */
   .term{position:relative;color:var(--blue);font-weight:700;cursor:help;border-bottom:2px dotted var(--blue)}
   .term::after{content:"?";font-size:9px;vertical-align:super;color:var(--yellow);font-weight:900;margin-left:1px}
-  .term .pop{visibility:hidden;opacity:0;position:absolute;left:0;top:calc(100% + 9px);z-index:30;width:min(290px,80vw);background:var(--ink);color:#fff;font-weight:500;font-size:13.5px;line-height:1.7;padding:12px 14px;border-radius:12px;box-shadow:var(--shadow-lg);transition:opacity .2s,transform .2s;transform:translateY(-4px);border-bottom:none;text-align:left}
+  .term .pop{display:none;position:absolute;left:0;top:calc(100% + 9px);z-index:30;width:min(260px,82vw);background:var(--ink);color:#fff;font-weight:500;font-size:13.5px;line-height:1.7;padding:12px 14px;border-radius:12px;box-shadow:var(--shadow-lg);border-bottom:none;text-align:left}
   .term .pop::before{content:"";position:absolute;top:-6px;left:18px;width:12px;height:12px;background:var(--ink);transform:rotate(45deg)}
   .term .pop b{color:var(--yellow)}
-  .term.open .pop{visibility:visible;opacity:1;transform:none}
+  .term.open .pop{display:block;animation:fade .25s ease both}
 
   /* CARDS */
   .grid{display:grid;gap:16px;margin-top:8px}
@@ -103,7 +103,7 @@
   .card p{font-size:14px;color:var(--ink-soft);font-weight:500}
 
   /* concept */
-  .concept{background:var(--bg-tint);border:1px solid var(--line);border-radius:var(--radius);padding:26px 20px;margin-top:10px}
+  .concept{background:var(--bg-tint);border:1px solid var(--line);border-radius:var(--radius);padding:26px 20px;margin-top:10px;overflow:hidden}
   .concept-row{display:flex;align-items:stretch;gap:14px;flex-wrap:wrap;justify-content:center}
   .cbox{background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px;flex:1 1 180px;min-width:170px;text-align:center}
   .cbox.brain{border-color:var(--blue)}
@@ -117,7 +117,7 @@
   .add-item{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px}
   .add-item .b{font-weight:800;color:var(--blue);white-space:nowrap}
   .arrowto{display:grid;place-items:center;font-size:30px;color:var(--coral);font-weight:900}
-  @media(max-width:760px){.arrowto{transform:rotate(90deg)}}
+  @media(max-width:760px){.concept-row{flex-direction:column;align-items:stretch}.cbox,.add-list{width:100%;min-width:0;flex:none}.plus,.arrowto{font-size:24px}.arrowto{transform:rotate(90deg)}}
 
   /* USECASE before/after */
   .uc{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
@@ -179,6 +179,43 @@
   .badge.time{background:var(--blue-soft);color:var(--blue)}
   .badge.diff{background:var(--yellow-soft);color:var(--warn)}
   code{background:#0f1830;color:#9fe0c0;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;padding:2px 7px;border-radius:6px;word-break:break-all}
+
+  /* ROADMAP */
+  .rm-banner{background:linear-gradient(120deg,var(--blue),#2d6fce);color:#fff;border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow);margin-top:8px}
+  .rm-banner .rb-l{font-size:13px;font-weight:700;letter-spacing:.06em;opacity:.9}
+  .rm-banner .rb-v{font-family:"Fraunces",serif;font-weight:900;font-size:clamp(28px,5.5vw,42px);line-height:1.1;margin:4px 0 8px}
+  .rm-banner .rb-v small{font-size:16px;font-weight:700;opacity:.92}
+  .rm-banner .rb-sub{font-size:14px;font-weight:500;line-height:1.7;opacity:.95}
+  .rm-banner .rb-sub b{color:#ffe08a;font-weight:800}
+  /* proportion bar */
+  .rm-prop{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+  .rm-prop .pp-t{font-size:13px;font-weight:800;color:var(--ink);margin-bottom:10px}
+  .rm-prop-bar{display:flex;height:34px;border-radius:9px;overflow:hidden;border:1px solid var(--line)}
+  .rm-prop-bar .seg{display:flex;align-items:center;justify-content:center;color:#fff;font-size:11.5px;font-weight:800;white-space:nowrap;overflow:hidden}
+  .rm-prop-bar .s-learn{background:var(--blue);flex:92}
+  .rm-prop-bar .s-install{background:var(--coral);flex:8;min-width:54px}
+  .rm-prop-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:9px;font-size:12px;font-weight:600;color:var(--ink-soft)}
+  .rm-prop-legend i{width:11px;height:11px;border-radius:3px;display:inline-block;margin-right:5px;vertical-align:middle}
+  /* phases */
+  .roadmap{margin-top:8px;position:relative}
+  .rm-phase{display:flex;gap:18px;position:relative;padding-bottom:22px}
+  .rm-phase:not(:last-child)::before{content:"";position:absolute;left:23px;top:50px;bottom:-2px;width:3px;background:linear-gradient(var(--blue),var(--blue-soft))}
+  .rm-node{flex:0 0 48px;height:48px;border-radius:14px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:var(--shadow);position:relative;z-index:2}
+  .rm-phase.peak .rm-node{background:var(--coral)}
+  .rm-phase.install .rm-node{background:var(--ok)}
+  .rm-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 18px;flex:1;box-shadow:var(--shadow);min-width:0}
+  .rm-phase.peak .rm-card{border-color:#ffc9c4;background:var(--coral-soft)}
+  .rm-phase.install .rm-card{border-color:#c4e9d4;background:#f1faf4}
+  .rm-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .rm-ph{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--blue)}
+  .rm-phase.peak .rm-ph{color:var(--coral)}
+  .rm-phase.install .rm-ph{color:var(--ok)}
+  .rm-title{font-weight:800;font-size:16.5px;color:var(--ink);line-height:1.3}
+  .rm-dur{flex:0 0 auto;background:var(--yellow);color:#3a2700;font-weight:800;font-size:12.5px;padding:5px 12px;border-radius:999px;white-space:nowrap}
+  .rm-card p{font-size:13.5px;color:var(--ink-soft);font-weight:500;margin-bottom:8px}
+  .rm-card p b{color:var(--ink)}
+  .rm-map{font-size:11.5px;font-weight:700;color:var(--blue);background:var(--blue-soft);display:inline-block;padding:3px 10px;border-radius:999px}
+  .rm-badge{display:inline-block;font-size:11px;font-weight:800;background:var(--coral);color:#fff;padding:2px 9px;border-radius:999px;margin-left:8px;vertical-align:middle}
 
   /* flow */
   .flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;background:var(--bg-tint);border:1px solid var(--line);border-radius:var(--radius);padding:22px 16px;margin-top:8px}
@@ -309,7 +346,7 @@
     <p class="lead">あなたの<b>パソコンを代わりに操作してくれる</b>、自律型のAIアシスタント。<br>「何ができて」「他と何が違って」「どう始めて」「何に気をつけるか」を、一目で・根拠つきで理解できるようにまとめました。</p>
     <div class="hero-stats">
       <div class="stat"><div class="num" data-count="2025">2025</div><div class="lbl">登場年（11月）</div></div>
-      <div class="stat"><div class="num"><span data-count="37">0</span>万★</div><div class="lbl">GitHubスター（急成長中）</div></div>
+      <div class="stat"><div class="num"><span data-count="30">0</span>万★超</div><div class="lbl">GitHubスター（急成長中）</div></div>
       <div class="stat"><div class="num">無料</div><div class="lbl">本体（オープンソース）</div></div>
       <div class="stat"><div class="num">3 OS</div><div class="lbl">Mac / Win / Linux</div></div>
     </div>
@@ -329,7 +366,7 @@
       <button class="tab active" data-tab="t1"><span class="tnum">1</span>OpenClawとは</button>
       <button class="tab" data-tab="t2"><span class="tnum">2</span>向いてる業務・使用例</button>
       <button class="tab" data-tab="t3"><span class="tnum">3</span>他のAIツール比較</button>
-      <button class="tab" data-tab="t4"><span class="tnum">4</span>導入手順と費用</button>
+      <button class="tab" data-tab="t4"><span class="tnum">4</span>導入ロードマップ・費用</button>
       <button class="tab" data-tab="t5"><span class="tnum">5</span>ハードウェア選び</button>
       <button class="tab" data-tab="t6"><span class="tnum">6</span>Q&A・導入前チェック</button>
       <span class="tab-ind" id="ind"></span>
@@ -377,12 +414,12 @@
     <tbody>
       <tr><td><b>登場時期</b></td><td>2025年11月（旧称 Clawdbot → Moltbot から改名）<cite class="src">出典: sbbit / GitHub</cite></td></tr>
       <tr><td><b>開発者</b></td><td>Peter Steinberger 氏（PSPDFKit創業者）。現在はOpenAIに在籍しつつ、OpenClawは「オープンかつ独立」として運営<cite class="src">出典: GitHub steipete</cite></td></tr>
-      <tr><td><b>GitHubスター</b></td><td>37万超（2026年6月時点・急成長中）※人気度の指標<cite class="src">出典: GitHub steipete</cite></td></tr>
+      <tr><td><b>GitHubスター</b></td><td>30万超（2026年春時点、急成長中。GitHub史上でも有数の伸び）※人気度の指標<cite class="src">出典: GitHub / 各種報道</cite></td></tr>
       <tr><td><b>ライセンス／費用</b></td><td>本体は完全無料のオープンソース（MIT）。費用はAIモデルのAPI利用料のみ<cite class="src">出典: openclaws.io</cite></td></tr>
       <tr><td><b>対応OS</b></td><td>Mac・Windows・Linux すべて対応</td></tr>
-      <tr><td><b>連携チャットアプリ</b></td><td>WhatsApp・Telegram・Discord・Slack・Signal・iMessage など30以上</td></tr>
+      <tr><td><b>連携チャットアプリ</b></td><td>WhatsApp・Telegram・Discord・Slack・Signal・iMessage・LINE・Teams など20種類以上</td></tr>
       <tr><td><b>使えるAIモデル</b></td><td>Claude／GPT-4o／Gemini／Ollama（ローカルLLM）に切替可能</td></tr>
-      <tr><td><b>拡張スキル</b></td><td>ClawHubにコミュニティ公開のスキルが1.3万件超</td></tr>
+      <tr><td><b>拡張スキル</b></td><td>コミュニティ製スキルを多数公開（ClawHub）。導入前に各スキルの安全性チェックが推奨</td></tr>
     </tbody>
   </table></div>
 
@@ -469,7 +506,7 @@
 
   <div class="grid g2" style="margin-top:18px">
     <div class="tool reveal"><div class="name">OpenClaw 🦞</div><div class="yomi">オープンクロー</div><span class="tag">オープンソース・ローカル</span><ul><li>自分のPCで動く／チャットから操作</li><li>本体無料、Apple連携も可能</li><li>設定にやや知識が必要</li></ul><div class="foot"><span class="price">本体無料＋API代 月$10〜</span><a class="btn coral" href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener">公式GitHub <span class="ext">↗</span></a></div></div>
-    <div class="tool reveal"><div class="name">Manus AI</div><div class="yomi">マヌス エーアイ</div><span class="tag">クラウド型・設定不要</span><ul><li>ログインしてすぐ使える（最も手軽）</li><li>2026年1月にMetaが約20億ドルで買収</li><li>クレジット制で費用が読みにくい面も</li></ul><div class="foot"><span class="price">月$39〜$199</span><a class="btn" href="https://manus.im" target="_blank" rel="noopener">公式サイト <span class="ext">↗</span></a></div></div>
+    <div class="tool reveal"><div class="name">Manus AI</div><div class="yomi">マヌス エーアイ</div><span class="tag">クラウド型・設定不要</span><ul><li>ログインしてすぐ使える（最も手軽）</li><li>Metaが約20億ドルで買収を発表→2026年4月に中国当局が差し止め</li><li>クレジット制で費用が読みにくい面も</li></ul><div class="foot"><span class="price">月$39〜$199</span><a class="btn" href="https://manus.im" target="_blank" rel="noopener">公式サイト <span class="ext">↗</span></a></div></div>
     <div class="tool reveal"><div class="name">Claude Code</div><div class="yomi">クロード コード</div><span class="tag">Anthropic公式・開発特化</span><ul><li>ターミナルで動くコーディングの相棒</li><li>コードベース全体を理解して作業</li><li>開発者向け</li></ul><div class="foot"><span class="price">Claude Maxプラン等</span><a class="btn" href="https://www.anthropic.com/claude-code" target="_blank" rel="noopener">公式サイト <span class="ext">↗</span></a></div></div>
     <div class="tool reveal"><div class="name">ChatGPT Agent</div><div class="yomi">チャットジーピーティー エージェント</div><span class="tag">OpenAI・PC/ブラウザ操作</span><ul><li>ChatGPT内でPC操作までこなす</li><li>導入のハードルが低い</li><li>有料プラン内で利用</li></ul><div class="foot"><span class="price">ChatGPT有料プラン内</span><a class="btn" href="https://chatgpt.com" target="_blank" rel="noopener">公式サイト <span class="ext">↗</span></a></div></div>
     <div class="tool reveal"><div class="name">Cursor</div><div class="yomi">カーソル</div><span class="tag">AIコードエディタ</span><ul><li>プログラミング作業に特化</li><li>VS Code互換で乗り換えやすい</li><li>開発者向け</li></ul><div class="foot"><span class="price">無料〜月$20程度</span><a class="btn" href="https://www.cursor.com" target="_blank" rel="noopener">公式サイト <span class="ext">↗</span></a></div></div>
@@ -491,7 +528,7 @@
 
   <div class="callout note reveal"><span class="ci">💡</span><div><h4>OpenClaw と Claude Code はよく混同されます</h4><p><b>Claude Code＝プログラミング作業の相棒</b>、<b>OpenClaw＝日常業務まで含めた何でも屋</b>。「どちらが優れているか」ではなく「自分の用途に合うのはどちらか」で選ぶのが正解です。<cite class="src">出典: AI革命メディア</cite></p></div></div>
 
-  <div class="nextwrap"><button class="nextbtn" data-next="t4"><span class="nlbl"><small>次のタブへ</small>④ 導入手順と費用</span><span class="nar">→</span></button></div>
+  <div class="nextwrap"><button class="nextbtn" data-next="t4"><span class="nlbl"><small>次のタブへ</small>④ 導入ロードマップ・費用</span><span class="nar">→</span></button></div>
 </section>
 
 <!-- ====== TAB 4 ====== -->
@@ -499,18 +536,81 @@
   <div class="summary">
     <span class="lab">📌 このタブの3行まとめ</span>
     <ul>
-      <li>導入は4ステップ、合計およそ30分で完了</li>
-      <li>本体は無料。費用はAIモデルのAPI代だけ</li>
-      <li>ローカルLLMを使えばAPI代をほぼ0にできる</li>
+      <li>AIを全く知らない人がゼロから安定運用まで＝目安 約4〜8週間</li>
+      <li>でも「導入作業」そのものは約30分。残りは“知識の準備”期間</li>
+      <li>本体は無料。費用はAIモデルのAPI代だけ（ローカルLLMならほぼ0）</li>
     </ul>
   </div>
 
-  <div class="sec-eyebrow">④ 始め方と費用</div>
+  <div class="sec-eyebrow">④-1 ゼロから導入までのロードマップ</div>
+  <h2>AIを全く知らない人の「導入までの道のり」</h2>
+  <p class="intro">OpenClawは少し専門的なツール。<b>インストール前に身につける知識</b>が本体です。ここでは「何も知らない状態」から「安心して使える状態」までを、<b>所要期間つき</b>で地図にしました。</p>
+
+  <div class="rm-banner reveal">
+    <div class="rb-l">ゼロから安定運用まで・総所要期間の目安</div>
+    <div class="rb-v">約 4 〜 8 週間 <small>（＝およそ1〜2か月）</small></div>
+    <div class="rb-sub">※ 仕事や勉強の合間に少しずつ進めた場合の目安です。<b>導入作業そのものは約30分</b>。時間の大半は「ターミナルやAIのしくみに慣れる」学習期間です。集中して取り組める人や、PC操作に慣れている人は<b>2〜3週間</b>に短縮できます。</div>
+  </div>
+
+  <div class="rm-prop reveal">
+    <div class="pp-t">⏳ 時間の内訳イメージ（何にいちばん時間がかかる？）</div>
+    <div class="rm-prop-bar">
+      <div class="seg s-learn">学習・準備（大半）</div>
+      <div class="seg s-install">導入30分</div>
+    </div>
+    <div class="rm-prop-legend">
+      <span><i style="background:var(--blue)"></i>学習・準備（概念／PC操作／マシン用意）</span>
+      <span><i style="background:var(--coral)"></i>導入作業そのもの（約30分）</span>
+    </div>
+  </div>
+
+  <div class="roadmap reveal" style="margin-top:18px">
+    <div class="rm-phase">
+      <div class="rm-node">🐣</div>
+      <div class="rm-card"><div class="rm-top"><div><div class="rm-ph">PHASE 0 ／ 準備運動</div><div class="rm-title">まずAIにさわってみる</div></div><span class="rm-dur">約1週間</span></div>
+        <p>ChatGPTやClaudeを実際に使い、<b>「AIに頼む」感覚</b>をつかむ。合計2〜3時間さわれば十分。</p><span class="rm-map">対応：タブ① の概念</span></div>
+    </div>
+    <div class="rm-phase">
+      <div class="rm-node">🧠</div>
+      <div class="rm-card"><div class="rm-top"><div><div class="rm-ph">PHASE 1 ／ 概念</div><div class="rm-title">「エージェント」を理解する</div></div><span class="rm-dur">約3〜5日</span></div>
+        <p>LLMとエージェントの違い、クラウド型とローカル型の違い、<b>OpenClawの正体</b>を理解する。</p><span class="rm-map">対応：チェックリスト セクション1</span></div>
+    </div>
+    <div class="rm-phase peak">
+      <div class="rm-node">⛰️</div>
+      <div class="rm-card"><div class="rm-top"><div><div class="rm-ph">PHASE 2 ／ 基礎技術</div><div class="rm-title">PC操作の基礎を身につける<span class="rm-badge">最大の山</span></div></div><span class="rm-dur">約1〜2週間</span></div>
+        <p>ターミナル、Node.js、npm、Git/GitHubの基本になれる。<b>初心者がいちばん時間をかける部分</b>。ここを越えれば一気に楽になります。</p><span class="rm-map">対応：チェックリスト セクション6・7</span></div>
+    </div>
+    <div class="rm-phase">
+      <div class="rm-node">🔧</div>
+      <div class="rm-card"><div class="rm-top"><div><div class="rm-ph">PHASE 3 ／ しくみ理解</div><div class="rm-title">周辺のしくみを理解する</div></div><span class="rm-dur">約1週間</span></div>
+        <p>APIキー・権限、Gateway、Webhook、MCP、Obsidianの役割を理解する。<b>安全に使うための土台</b>です。</p><span class="rm-map">対応：チェックリスト セクション2・3・4・5・8</span></div>
+    </div>
+    <div class="rm-phase">
+      <div class="rm-node">🖥️</div>
+      <div class="rm-card"><div class="rm-top"><div><div class="rm-ph">PHASE 4 ／ 準備</div><div class="rm-title">マシンを用意する</div></div><span class="rm-dur">数日〜1週間</span></div>
+        <p>Mac mini / ミニPC / VPS から選び、<b>24時間動かせる環境</b>をそろえる（購入・設置の時間を含む）。</p><span class="rm-map">対応：タブ⑤ ハードウェア選び</span></div>
+    </div>
+    <div class="rm-phase install">
+      <div class="rm-node">🚀</div>
+      <div class="rm-card"><div class="rm-top"><div><div class="rm-ph">PHASE 5 ／ 導入</div><div class="rm-title">導入・初期設定（実作業は約30分！）</div></div><span class="rm-dur">約1日</span></div>
+        <p>下の<b>4ステップ</b>（Node.js→本体→APIキー→チャネル連携）を実行し、運用ルールも決める。作業自体は約30分で終わります。</p><span class="rm-map">対応：このタブの「4ステップ」／ セクション9</span></div>
+    </div>
+    <div class="rm-phase">
+      <div class="rm-node">🌱</div>
+      <div class="rm-card"><div class="rm-top"><div><div class="rm-ph">PHASE 6 ／ 習熟</div><div class="rm-title">小さく試して、慣れる → 本運用</div></div><span class="rm-dur">最初の1〜2週間</span></div>
+        <p>サンドボックス（制限つき）で<b>小さな作業から</b>始め、慣れたら任せる範囲を広げる。その後は継続運用へ。</p><span class="rm-map">対応：タブ② 向いてる業務</span></div>
+    </div>
+  </div>
+
+  <div class="callout tip reveal"><span class="ci">🧭</span><div><h4>進め方のコツ</h4><p>全部を完璧に覚えてから進む必要はありません。各フェーズを<b>「人に説明できる」程度</b>まで理解したら次へ。詰まったらタブ⑥のチェックリスト解説に戻れます。</p></div></div>
+  <div class="callout note reveal"><span class="ci">⚡</span><div><h4>学習の山を越えずに、まず試したいなら</h4><p>「とにかくAIエージェントを体験したい」なら、設定不要のクラウド型 <b>Manus AI</b> が近道です（→ タブ③）。OpenClawはそのあと、じっくり取り組むのがおすすめです。</p></div></div>
+
+  <div class="sec-eyebrow" style="margin-top:42px">④-2 導入作業の詳細（PHASE 5）</div>
   <h2>導入の4ステップ（所要・難易度つき）と費用</h2>
-  <p class="intro">OpenClawは文字で操作する<span class="term">CLI<span class="pop"><b>CLI（コマンドラインインターフェース）</b>：黒い画面に文字を打ち込んでPCに命令する方式。最初の設定だけ案内に沿えばOK。</span></span>ツール。落ち着いて進めれば初心者でも実行できます。</p>
+  <p class="intro">ここがロードマップの<b>PHASE 5（導入作業）</b>の中身です。OpenClawは文字で操作する<span class="term">CLI<span class="pop"><b>CLI（コマンドラインインターフェース）</b>：黒い画面に文字を打ち込んでPCに命令する方式。最初の設定だけ案内に沿えばOK。</span></span>ツール。落ち着いて進めれば初心者でも実行できます。</p>
 
   <div class="steps reveal">
-    <div class="step"><div class="n">1</div><div class="sc"><div class="badges"><span class="badge time">⏱ 約5分</span><span class="badge diff">難易度 ★☆☆</span></div><h4>土台を入れる（Node.js）</h4><p><span class="term">Node.js<span class="pop"><b>Node.js（ノードジェイエス）</b>：プログラムを動かす土台ソフト。OpenClawはこの上で動く。バージョン22以上が必要。</span></span> をインストール。OpenClawが動くための土台です。</p></div></div>
+    <div class="step"><div class="n">1</div><div class="sc"><div class="badges"><span class="badge time">⏱ 約5分</span><span class="badge diff">難易度 ★☆☆</span></div><h4>土台を入れる（Node.js）</h4><p><span class="term">Node.js<span class="pop"><b>Node.js（ノードジェイエス）</b>：プログラムを動かす土台ソフト。OpenClawはこの上で動く。バージョン22.19以上（24が推奨）が必要。</span></span> をインストール。OpenClawが動くための土台です。</p></div></div>
     <div class="step"><div class="n">2</div><div class="sc"><div class="badges"><span class="badge time">⏱ 約10分</span><span class="badge diff">難易度 ★★☆</span></div><h4>OpenClaw本体を入れて初期設定</h4><p>コマンドを1行: <code>npm install -g openclaw@latest</code> → 続けて <code>openclaw onboard --install-daemon</code> で案内に沿って設定。</p></div></div>
     <div class="step"><div class="n">3</div><div class="sc"><div class="badges"><span class="badge time">⏱ 約5分</span><span class="badge diff">難易度 ★★☆</span></div><h4>AIモデルを登録</h4><p>Claude や GPT の<span class="term">APIキー<span class="pop"><b>APIキー</b>：AIを外部から呼び出す「合鍵」。各サービスの管理画面で取得して登録。絶対に他人に見せない。</span></span>を入力、またはローカルモデル（Ollama）を指定。これがAIの「頭脳」になります。</p></div></div>
     <div class="step"><div class="n">4</div><div class="sc"><div class="badges"><span class="badge time">⏱ 約10分</span><span class="badge diff">難易度 ★★☆</span></div><h4>チャットアプリと連携</h4><p>Telegram や Slack などをつないで準備完了。普段使うアプリから指示を送れます。</p></div></div>
@@ -620,7 +720,7 @@
   <details class="exp reveal"><summary><span class="qmark">Q</span><span class="stxt">本当に無料ですか？</span><span class="chev">›</span></summary><div class="body-x">OpenClaw<b>本体は無料</b>（オープンソース/MIT）です。費用がかかるのは「頭脳」として使うAIモデルのAPI利用料のみ。<b>ローカルLLMを使えばAPI代はほぼ0</b>（電気代程度）にできます。目安は④の費用シミュレーターをご覧ください。</div></details>
   <details class="exp reveal"><summary><span class="qmark">Q</span><span class="stxt">情報が外部に漏れませんか？</span><span class="chev">›</span></summary><div class="body-x">OpenClawは<b>基本ローカル（自分のPC内）で動き、データを外に出さない</b>設計です。ただしクラウドのAI（Claude/GPTのAPI）を頭脳に使う場合、その<b>やり取りはAI提供元に送られます</b>。機密性が高い処理は、ローカルLLMやサンドボックスの利用を検討してください。</div></details>
   <details class="exp reveal"><summary><span class="qmark">Q</span><span class="stxt">プログラミングができなくても使えますか？</span><span class="chev">›</span></summary><div class="body-x">使えます。最初の<b>導入だけ</b>コマンド操作が必要ですが、使い始めれば<b>チャットで指示するだけ</b>。設定は画面の案内に沿って進められます（→ ④参照）。</div></details>
-  <details class="exp reveal"><summary><span class="qmark">Q</span><span class="stxt">「危険」と聞きましたが大丈夫？</span><span class="chev">›</span></summary><div class="body-x">PCを操作できる強力なツールゆえ、<b>リスクは確かにあります</b>（Microsoft・CrowdStrike・Kaspersky 等も注意喚起）。だからこそ <b>①専用マシンで ②権限を絞り ③小さく試す</b> のが鉄則。⑥のチェックリストは、まさにこの安全運用のための確認項目です。</div></details>
+  <details class="exp reveal"><summary><span class="qmark">Q</span><span class="stxt">「危険」と聞きましたが大丈夫？</span><span class="chev">›</span></summary><div class="body-x">PCを操作できる強力なツールゆえ、<b>リスクは確かにあります</b>（Palo Alto Networks・Cisco などのセキュリティ企業が、広いシステム権限を高リスクと注意喚起。RCE脆弱性 CVE-2026-25253 等も報告されています）。だからこそ <b>①専用マシンで ②権限を絞り ③小さく試す</b> のが鉄則。⑥のチェックリストは、まさにこの安全運用のための確認項目です。</div></details>
   <details class="exp reveal"><summary><span class="qmark">Q</span><span class="stxt">ChatGPTやClaudeと併用できますか？</span><span class="chev">›</span></summary><div class="body-x">できます。むしろOpenClawは<b>Claude や GPT を「頭脳」として呼び出して</b>動きます。対話はChatGPT、作業はOpenClaw、というように用途で使い分けるのが現実的です。</div></details>
   <details class="exp reveal"><summary><span class="qmark">Q</span><span class="stxt">Windowsでも使えますか？</span><span class="chev">›</span></summary><div class="body-x">使えます（Mac・Windows・Linux対応）。ただし<b>iMessage連携などApple限定の機能はmacOSのみ</b>。常時起動と省電力の観点でMac miniが人気ですが、必須ではありません（→ ⑤参照）。</div></details>
 
@@ -737,8 +837,25 @@
 
   /* tooltips */
   var terms=Array.prototype.slice.call(document.querySelectorAll('.term'));
-  terms.forEach(function(term){ term.addEventListener('click',function(e){ e.stopPropagation(); var was=term.classList.contains('open'); terms.forEach(function(t){t.classList.remove('open');}); if(!was) term.classList.add('open'); }); });
-  document.addEventListener('click',function(){ terms.forEach(function(t){t.classList.remove('open');}); });
+  function closeTerms(){ terms.forEach(function(t){ t.classList.remove('open'); var pp=t.querySelector('.pop'); if(pp) pp.style.left=''; }); }
+  terms.forEach(function(term){ term.addEventListener('click',function(e){
+    e.stopPropagation();
+    var was=term.classList.contains('open');
+    closeTerms();
+    if(!was){
+      term.classList.add('open');
+      var pop=term.querySelector('.pop');
+      if(pop){
+        pop.style.left='0px';
+        var r=pop.getBoundingClientRect();
+        var over=r.right-(window.innerWidth-8);
+        if(over>0) pop.style.left=(-over)+'px';
+        var r2=pop.getBoundingClientRect();
+        if(r2.left<8) pop.style.left=(parseFloat(pop.style.left||0)+(8-r2.left))+'px';
+      }
+    }
+  }); });
+  document.addEventListener('click',closeTerms);
 
   /* reveal */
   var io=null;
